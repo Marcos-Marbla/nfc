@@ -12,6 +12,8 @@ test("4. Reel: abre en el vídeo pulsado, cruza de categoría y vuelve al origen
   const active = viewer.locator('.reel[data-active="true"]');
   await expect(active.getByTestId("reel-name")).toHaveText("Pulpo a la brasa");
   await expect(active.getByTestId("reel-category")).toHaveText("De la brasa");
+  // nombre, categoría y precio visibles dentro de la pantalla
+  await expect(active.getByTestId("reel-info")).toBeInViewport({ ratio: 1 });
   await expect(active.locator(".reel__price")).toHaveText(/21,00\s€/);
   // Solo platos publicados con vídeo, en orden de carta
   await expect(viewer.locator(".reel").getByTestId("reel-name")).toHaveText([

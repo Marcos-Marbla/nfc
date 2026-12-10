@@ -14,7 +14,8 @@
     "demo:media": "python3 -I scripts/demo-media/generate.py demo-assets",
     "seed:demo": "node --env-file=.env.local --import tsx scripts/seed-demo.ts",
     "owner:create": "node --env-file=.env.local --import tsx scripts/owner-create.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "setup": "node scripts/setup.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -39,5 +40,8 @@
     "supabase": "^3.6.0",
     "tsx": "^4.23.15",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.9"
   }
 }

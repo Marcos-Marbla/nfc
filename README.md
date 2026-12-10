@@ -17,22 +17,57 @@ Plataforma multirestaurante: cada restaurante tiene una carta pública en `/cart
 | `/superadmin` | Propietario | Alta de restaurantes, activar/desactivar, invitar/revocar admins, solicitudes de demo |
 | `/api/qr/[slug]` | Admins | QR en PNG o SVG (`?format=svg`) de la URL pública |
 
-## Arranque en local
+## Arranque en local (paso a paso)
 
-Requisitos: Node 20 o superior, Docker y Python 3 con Pillow y ffmpeg (Python y ffmpeg solo hacen falta para regenerar los medios demo).
+> La app **no está desplegada**: `http://localhost:3000` solo funciona en tu ordenador **mientras `npm run dev` está en marcha**.
 
+### Requisitos (instálalos una vez)
+| Programa | Versión | Cómo comprobarlo |
+|---|---|---|
+| [Node.js](https://nodejs.org) (LTS) | 20.9 o superior | `node -v` |
+| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | cualquiera reciente, **abierto** y con «Engine running» | `docker info` |
+| Git | cualquiera | `git --version` |
+
+Supabase **no** hay que instalarlo: viene como dependencia del proyecto y corre dentro de Docker.
+
+### Instalación
 ```bash
+git clone https://github.com/Marcos-Marbla/nfc.git
+cd nfc
+git checkout carta-video-v1     # mientras el PR #1 no esté fusionado
 npm install
-npm run db:start                 # Supabase local (Postgres + Auth + Storage) en Docker
+npm run setup                   # arranca Supabase, crea .env.local, carga las cartas demo y el propietario
+npm run dev                     # deja esta terminal abierta
+```
+Abre:
+- Landing: http://localhost:3000
+- Carta de ejemplo: http://localhost:3000/carta/brasa-y-sal (cuadrícula) y http://localhost:3000/carta/huerta-viva (franjas)
+- Panel: http://localhost:3000/acceso → `propietario@gusto.local` / `Propietario-2026!` (cuenta solo local; cámbiala en `.env.local` y repite `npm run setup`)
+
+`npm run setup` **reinicia la base de datos local** (borra lo que hayas creado en local). La primera vez tarda unos minutos porque Docker descarga las imágenes de Supabase. Para apagarlo todo: `Ctrl+C` en la terminal de `npm run dev` y `npm run db:stop`.
+
+### Si algo falla
+| Síntoma | Causa y solución |
+|---|---|
+| El navegador dice «No se puede acceder a este sitio» en localhost:3000 | `npm run dev` no está en marcha. Ejecútalo y deja la terminal abierta. |
+| `Docker no responde` | Abre Docker Desktop y espera a «Engine running». En Windows, Docker Desktop necesita WSL 2 activado (el instalador lo ofrece). |
+| `port is already allocated` / `address already in use` | Otro Supabase u otro programa usa los puertos 55320‑55329: `npx supabase stop --all` y repite `npm run setup`. |
+| `Falta la variable de entorno …` | No existe `.env.local`: ejecuta `npm run setup`. |
+| La carta sale «no disponible» | No se cargaron los datos demo: `npm run setup`. |
+| Las fotos no cargan tras reiniciar el ordenador | Supabase se paró con Docker: `npm run db:start` y luego `npm run dev`. |
+
+### Configuración manual (alternativa a `npm run setup`)
+```bash
+npm run db:start                 # Supabase local en Docker
 npx supabase status -o env       # copia ANON_KEY y SERVICE_ROLE_KEY
 cp .env.example .env.local       # y rellena las claves, OWNER_EMAIL y OWNER_PASSWORD
 npm run db:reset                 # aplica supabase/migrations
-OWNER_PASSWORD='una-clave-segura' npm run owner:create   # cuenta de administrador general
-npm run seed:demo                # cartas demo: brasa-y-sal (cuadrícula) y huerta-viva (franjas)
-npm run build && npm run start   # http://localhost:3000
+npm run owner:create             # cuenta de administrador general
+npm run seed:demo                # cartas demo
+npm run dev
 ```
 
-> Los puertos de Supabase local están en `553xx` (API `55321`, BD `55322`) en `supabase/config.jsonc`. Si los cambias, actualiza `NEXT_PUBLIC_SUPABASE_URL`.
+> Los puertos de Supabase local están en `553xx` (API `55321`, BD `55322`) en `supabase/config.jsonc`.
 
 ### Cuenta de propietario (administrador general)
 `npm run owner:create` usa la clave de servicio para crear la cuenta `OWNER_EMAIL` (o promover una existente) e insertarla en `platform_owners`. Ninguna ruta pública ni la API puede conceder ese rol: la tabla no tiene política de escritura para usuarios y el registro público está desactivado (`enable_signup: false`).
