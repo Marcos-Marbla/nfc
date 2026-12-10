@@ -1,0 +1,43 @@
+{
+  "name": "carta-video",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "db:start": "supabase start -x studio,edge-runtime,realtime,logflare,vector,supavisor,postgres-meta,imgproxy",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "demo:media": "python3 -I scripts/demo-media/generate.py demo-assets",
+    "seed:demo": "node --env-file=.env.local --import tsx scripts/seed-demo.ts",
+    "owner:create": "node --env-file=.env.local --import tsx scripts/owner-create.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "16.5.1",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^20",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "supabase": "^3.6.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}

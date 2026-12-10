@@ -1,0 +1,39 @@
+:root {
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --g-ink: #1b1712;
+  --g-paper: #f8f3ea;
+  --g-tomato: #d8492b;
+  --g-olive: #2f4a2a;
+  --g-saffron: #f0b13b;
+  --g-muted: #6d6458;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font-body); color: var(--g-ink); background: var(--g-paper); line-height: 1.5; }
+img, video { max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--g-saffron); outline-offset: 2px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 2000; padding: 10px 14px; background: #000; color: #fff; border-radius: 8px; }
+.skip-link:focus { top: 8px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 2px solid transparent; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .15s, background .2s; }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--g-tomato); color: #fff; }
+.btn--primary:hover { background: #bf3c20; }
+.btn--ghost { background: transparent; border-color: currentColor; }
+.btn--accent { background: var(--accent, var(--g-saffron)); color: var(--on-accent, #1b1712); }
+.btn--dark { background: var(--g-ink); color: #fff; }
+.btn--small { min-height: 38px; padding: 0 14px; font-size: .9rem; }
+.btn--danger { background: #b3261e; color: #fff; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+
+.plain-page { max-width: 620px; margin: 0 auto; padding: 80px 20px; }
+.plain-page h1 { font: 700 2rem/1.15 var(--font-display); }
+.field { display: grid; gap: 5px; }
+.field label { font-weight: 700; font-size: .92rem; }
+.field input, .field textarea, .field select { width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cfc5b5; background: #fffdf9; color: var(--g-ink); }
+.field input[aria-invalid="true"] { border-color: #b3261e; }
+.field__err, .form-error { margin: 0; color: #b3261e; font-weight: 600; font-size: .9rem; }
